@@ -1,52 +1,374 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dataverse64 | Development & Data Solutions</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 60px 20px; line-height: 1.6; color: #222; max-width: 700px; margin: 0 auto; }
-        h1 { font-size: 2rem; margin-bottom: 0.5rem; letter-spacing: -0.5px; }
-        p.slogan { font-size: 1.1rem; color: #666; margin-bottom: 40px; }
-        .box { border: 1px solid #eaeaea; padding: 25px; border-radius: 12px; background: #fafafa; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
-        .box h3 { margin-top: 0; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #888; }
-        .info-row { margin-bottom: 10px; display: flex; flex-wrap: wrap; }
-        .label { font-weight: 600; width: 140px; color: #444; }
-        .value { flex: 1; min-width: 200px; }
-        .contact { margin-top: 40px; font-size: 0.95rem; }
-        a { color: #0070f3; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dataverse64 / Anton Putin / dataverse64@gmail.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #f4f1ec;
+    --paper:    #faf8f4;
+    --ink:      #1c1a17;
+    --ink2:     #5a5650;
+    --rule:     #d8d2c8;
+    --accent:   #2e6ec4;
+    --accent2:  #2e6ec4;
+    --mono:     'DM Mono', monospace;
+    --serif:    'DM Serif Display', Georgia, serif;
+    --sans:     'DM Sans', system-ui, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+  }
+
+  /* ── page card ─────────────────────────────────── */
+  .card {
+    width: 100%;
+    max-width: 960px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    box-shadow:
+      0 1px 2px rgba(0,0,0,.04),
+      0 6px 24px rgba(0,0,0,.07),
+      inset 0 0 0 1px rgba(255,255,255,.6);
+    overflow: hidden;
+    animation: rise .55s cubic-bezier(.16,1,.3,1) both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── masthead ───────────────────────────────────── */
+  .masthead {
+    padding: 32px 36px 28px;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 16px;
+  }
+
+  .masthead-left { display: flex; flex-direction: column; gap: 6px; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: .7rem;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .masthead h1 {
+    font-family: var(--serif);
+    font-size: 2.05rem;
+    line-height: 1.15;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .masthead h1 em {
+    font-style: italic;
+    color: var(--ink2);
+  }
+
+  .masthead-meta {
+    font-family: var(--mono);
+    font-size: .72rem;
+    color: var(--ink2);
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  .masthead-meta strong {
+    color: var(--accent2);
+    font-weight: 500;
+    display: block;
+  }
+
+  /* ── two-column body ────────────────────────────── */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .col {
+    padding: 30px 36px;
+  }
+
+  .col + .col {
+    border-left: 1px solid var(--rule);
+  }
+
+  /* ── section label ──────────────────────────────── */
+  .lang-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: .68rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    margin-bottom: 20px;
+  }
+
+  .lang-label::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── profile block ──────────────────────────────── */
+  .profile-text {
+    font-size: .93rem;
+    color: var(--ink2);
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  /* ── info grid ──────────────────────────────────── */
+  .info {
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    row-gap: 10px;
+    column-gap: 12px;
+    font-size: .84rem;
+    margin-bottom: 24px;
+  }
+
+  .info-k {
+    font-family: var(--mono);
+    font-size: .72rem;
+    letter-spacing: .06em;
+    color: var(--ink2);
+    padding-top: 1px;
+  }
+
+  .info-v {
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* ── services ───────────────────────────────────── */
+  .services-label {
+    font-family: var(--mono);
+    font-size: .7rem;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    margin-bottom: 10px;
+  }
+
+  .services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+
+  .tag {
+    font-size: .75rem;
+    font-family: var(--mono);
+    color: var(--ink2);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 3px 8px;
+    letter-spacing: .03em;
+    transition: border-color .18s, color .18s;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── CTA button ─────────────────────────────────── */
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: .78rem;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--paper);
+    background: var(--ink);
+    border: none;
+    border-radius: 2px;
+    padding: 10px 18px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .18s, transform .12s;
+  }
+
+  .cta:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .cta svg { flex-shrink: 0; }
+
+  /* ── footer rule ────────────────────────────────── */
+  .foot {
+    border-top: 1px solid var(--rule);
+    padding: 12px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .foot-copy {
+    font-family: var(--mono);
+    font-size: .67rem;
+    color: var(--rule);
+    letter-spacing: .08em;
+  }
+
+  .foot-nip {
+    font-family: var(--mono);
+    font-size: .67rem;
+    color: var(--ink2);
+    letter-spacing: .06em;
+  }
+
+  /* ── responsive ─────────────────────────────────── */
+  @media (max-width: 680px) {
+    .masthead { grid-template-columns: 1fr; }
+    .masthead-meta { text-align: left; }
+    .body { grid-template-columns: 1fr; }
+    .col + .col { border-left: none; border-top: 1px solid var(--rule); }
+    .masthead h1 { font-size: 1.6rem; }
+  }
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>Dataverse64</h1>
-        <p class="slogan">Smart software development and data-driven solutions.</p>
-    </header>
-    
-    <div class="box">
-        <h3>Organization Identity</h3>
-        
-        <div class="info-row">
-            <span class="label">Legal Entity:</span>
-            <span class="value">ANTON PUTIN</span>
-        </div>
+<article class="card">
 
-        <div class="info-row">
-            <span class="label">NIP:</span>
-            <span class="value">5223306690</span>
-        </div>
-
-        <div class="info-row">
-            <span class="label">Address:</span>
-            <span class="value">Plac Czerwca 1976 Roku 7-57<br>02-495 Warszawa, Poland</span>
-        </div>
+  <!-- masthead -->
+  <header class="masthead">
+    <div class="masthead-left">
+      <h1>Smart software<br><em>& data-driven solutions</em></h1>
     </div>
-
-    <div class="contact">
-        Contact: <a href="mailto:dataverse64@gmail.com">dataverse64@gmail.com</a>
+    <div class="masthead-meta">
+      <strong>Anton Putin</strong>
+      Warsaw, Poland<br>
+      <a href="mailto:dataverse64@gmail.com" style="color:var(--accent2); text-decoration:none">dataverse64@gmail.com</a>
     </div>
+  </header>
+
+  <!-- columns -->
+  <div class="body">
+
+    <!-- PL -->
+    <section class="col" lang="pl">
+      <div class="lang-label">PL — Polski</div>
+
+      <p class="profile-text">
+        Oprogramowanie szyte na miarę, integracje i rozwiązania oparte na danych — bez zbędnych kosztów, od pomysłu do działającego produktu.
+      </p>
+
+      <dl class="info">
+        <dt class="info-k">Nazwa</dt>
+        <dd class="info-v">Dataverse64 / <strong>Anton Putin</strong></dd>
+
+        <dt class="info-k">NIP</dt>
+        <dd class="info-v">5223306690</dd>
+
+        <dt class="info-k">Adres</dt>
+        <dd class="info-v">Plac Czerwca 1976 Roku 7-57<br>02-495 Warszawa</dd>
+
+        <dt class="info-k">Email</dt>
+        <dd class="info-v"><a href="mailto:dataverse64@gmail.com" style="color:var(--accent2);text-decoration:none">dataverse64@gmail.com</a></dd>
+      </dl>
+
+      <p class="services-label">Usługi</p>
+      <div class="services">
+        <span class="tag">Aplikacje webowe</span>
+        <span class="tag">Aplikacje mobilne</span>
+        <span class="tag">Integracje API</span>
+        <span class="tag">Przetwarzanie danych</span>
+        <span class="tag">Automatyzacja</span>
+        <span class="tag">Analizy</span>
+        <span class="tag">Chmura / DevOps</span>
+      </div>
+
+      <a class="cta" href="mailto:dataverse64@gmail.com">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 2h11v9H1V2zm0 0 5.5 5L12 2" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        Napisz
+      </a>
+    </section>
+
+    <!-- EN -->
+    <section class="col" lang="en">
+      <div class="lang-label">EN — English</div>
+
+      <p class="profile-text">
+        Custom software, integrations, and data-driven tools — without the overhead, from rough idea to working product.
+      </p>
+      <p></p>      <p></p>
+
+      <dl class="info">
+        <dt class="info-k">Name</dt>
+        <dd class="info-v">Dataverse64 / <strong>Anton Putin</strong></dd>
+
+        <dt class="info-k">NIP</dt>
+        <dd class="info-v">5223306690</dd>
+
+        <dt class="info-k">Address</dt>
+        <dd class="info-v">Plac Czerwca 1976 Roku 7-57<br>02-495 Warsaw, Poland</dd>
+
+        <dt class="info-k">Email</dt>
+        <dd class="info-v"><a href="mailto:dataverse64@gmail.com" style="color:var(--accent2);text-decoration:none">dataverse64@gmail.com</a></dd>
+      </dl>
+
+      <p class="services-label">Services</p>
+      <div class="services">
+        <span class="tag">Web Applications</span>
+        <span class="tag">Mobile Applications</span>
+        <span class="tag">API Integrations</span>
+        <span class="tag">Data Processing</span>
+        <span class="tag">Automation</span>
+        <span class="tag">Analytics</span>
+        <span class="tag">Cloud / DevOps</span>
+      </div>
+
+      <a class="cta" href="mailto:dataverse64@gmail.com">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1 2h11v9H1V2zm0 0 5.5 5L12 2" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        Get in touch
+      </a>
+    </section>
+
+  </div>
+
+  <!-- footer -->
+  <footer class="foot">
+    <span class="foot-copy">© 2026 Dataverse64</span>
+    <span class="foot-nip">NIP&nbsp;5223306690</span>
+  </footer>
+
+</article>
 
 </body>
 </html>
